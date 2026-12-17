@@ -1,0 +1,32 @@
+﻿@model ClinicSystem.Models.Doctor
+
+@{
+    ViewData["Title"] = "Add Doctor";
+}
+
+<div class="container mt-4">
+    <h2>Add New Doctor</h2>
+
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="FulName" class="form-label"></label>
+            <input asp-for="FulName" class="form-control" />
+            <span asp-validation-for="FulName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Specialization" class="form-label"></label>
+            <input asp-for="Specialization" class="form-control" />
+            <span asp-validation-for="Specialization" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CheckUpPrice" class="form-label"></label>
+            <input asp-for="CheckUpPrice" class="form-control" />
+            <span asp-validation-for="CheckUpPrice" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </form>
+</div>
