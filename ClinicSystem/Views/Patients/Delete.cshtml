@@ -1,0 +1,21 @@
+﻿@model ClinicSystem.Models.Patient
+
+<div class="container mt-4">
+    <h2>حذف مريض</h2>
+    <h4>هل أنت متأكد من حذف هذا المريض؟</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-3">الاسم الكامل</dt>
+        <dd class="col-sm-9">@Model.FullName</dd>
+
+        <dt class="col-sm-3">رقم الهاتف</dt>
+        <dd class="col-sm-9">@Model.Phone</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">تأكيد الحذف</button>
+        <a asp-action="Index" class="btn btn-secondary">إلغاء</a>
+    </form>
+</div>

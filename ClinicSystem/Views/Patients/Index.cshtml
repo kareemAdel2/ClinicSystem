@@ -1,0 +1,42 @@
+﻿@model IEnumerable<ClinicSystem.Models.Patient>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>قائمة المرضى</h2>
+        <a asp-action="Create" class="btn btn-primary">إضافة مريض جديد</a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>الاسم الكامل</th>
+                <th>رقم الهاتف</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var patient in Model)
+                {
+                    <tr>
+                        <td>@patient.FullName</td>
+                        <td>@patient.Phone</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@patient.Id" class="btn btn-sm btn-warning">تعديل</a>
+                            <a asp-action="Delete" asp-route-id="@patient.Id" class="btn btn-sm btn-danger">حذف</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3" class="text-center">لا يوجد مرضى مسجلين حالياً.</td>
+                </tr>
+            }
+            }
+            
+        </tbody>
+    </table>
+</div>
